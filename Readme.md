@@ -100,7 +100,7 @@ Previous Version: [You Only Need One Color Space: An Efficient Network for Low-l
 </details>
 
 ## Weights and Results 🧾
-All the weights that we trained on different datasets is available at [[Baidu Pan](https://pan.baidu.com/s/1rvQcQPwsYbtLIYwB3XgjaA?pwd=yixu)] (code: `yixu`) and [[One Drive](https://1drv.ms/f/s!AoPRJmiD24UpgloqG-S67l1BX0cG?e=0b4GL0)] (code: `yixu`).  Results on DICM, LIME, MEF, NPE, and VV datasets can be downloaded from [[Baidu Pan](https://pan.baidu.com/s/1ApI5B1q2GPBHWdh8AafjlQ?pwd=yixu)] (code: `yixu`) and [[One Drive](https://1drv.ms/f/s!AoPRJmiD24UphBK3DimfMTv74FOi?e=3tkhva)] (code: `yixu`). 
+All the weights that we trained on different datasets is available at [[Baidu Pan](https://pan.baidu.com/s/1rvQcQPwsYbtLIYwB3XgjaA?pwd=yixu)] (code: `yixu`) and [[One Drive](https://1drv.ms/f/c/2985db836826d183/UgCD0SZog9uFIIApWgEAAAAAAJn09s747pblMwQ?e=3eoag6)] (code: `yixu`).  Results on DICM, LIME, MEF, NPE, and VV datasets can be downloaded from [[Baidu Pan](https://pan.baidu.com/s/1ApI5B1q2GPBHWdh8AafjlQ?pwd=yixu)] (code: `yixu`) and [[One Drive](https://1drv.ms/f/s!AoPRJmiD24UphBK3DimfMTv74FOi?e=3tkhva)] (code: `yixu`). 
 **Bolded** fonts represent impressive metrics.
 
 <details close>
@@ -130,7 +130,10 @@ All the link code is `yixu`.
 | SICE-Mix                                      | **13.4235** | 0.6360     | 0.3624     | √       | [Baidu Pan](https://pan.baidu.com/s/11x4oJuIKE0iJqdqagG1RhQ?pwd=yixu) and [One Drive](https://1drv.ms/u/s!AoPRJmiD24Upgn1oKivqyksR4ld9?e=JcA0y4) | SICE.pth                 |
 | SICE-Grad                                     | **13.4453** | 0.6477     | 0.3181     | √       | [Baidu Pan](https://pan.baidu.com/s/1IICeonyuUHcUfTapa4GKxw?pwd=yixu) and [One Drive](https://1drv.ms/u/s!AoPRJmiD24UpgnyGiBYyTvFyV9gg?e=7veJSh) | SICE.pth                 |
 | FiveK<br />follow [Retinexformer](https://github.com/caiyuanhao1998/Retinexformer)                                     | 24.4587 | 0.8769     | 0.0851     |        | [Baidu Pan](https://pan.baidu.com/s/1Cv7SbzVoIA2oyX7sAl5ynA?pwd=yixu) and [One Drive](https://1drv.ms/u/c/2985db836826d183/EWiQ-YME-F9DrMA9r4wt-QIBjFCegAn9fU6WDYXbPwzgbg?e=KKe7q9) | fivek.pth                 |
-
+| UHD-4K (Patched) <br />follow [LLFormer](https://github.com/TaoWangzj/LLFormer)                                    |  37.0950   |  0.9892   |    0.0202  |        | [Baidu Pan](https://pan.baidu.com/s/1JVeFk1X0nRPT8Y_AdzoklA?pwd=yixu) | uhd/4k.pth                 |
+| UHD-4K (Full)                                   | 36.1734 | 0.9882 | 0.0239  |        | [Baidu Pan](https://pan.baidu.com/s/1DvR2k7tV99UOVHOBB8HaLQ?pwd=yixu) | uhd/4k.pth                 |
+| UHD-8K (Patched) <br />follow [LLFormer](https://github.com/TaoWangzj/LLFormer)                                    |  33.1413  |  0.9869   |    0.0299  |        | [Baidu Pan](https://pan.baidu.com/s/1txUY-gz17haaIZl7xuVXwA?pwd=yixu) | uhd/8k.pth                 |
+| UHD-8K (Full)                                   | 34.5762 | 0.9878 | 0.0315  |        | [Baidu Pan](https://pan.baidu.com/s/1W6I9C22dqrGBPL4s6IeKUA?pwd=yixu) | uhd/8k.pth                 |
 </details>
 
 <details close>
@@ -219,6 +222,7 @@ You can refer to the following links to download the datasets. Note that we only
 - SICE: [Baidu Pan](https://pan.baidu.com/s/13ghnpTBfDli3mAzE3vnwHg?pwd=yixu)(code: `yixu`) and [One Drive](https://1drv.ms/u/s!AoPRJmiD24UphAlaTIekdMLwLZnA?e=WxrfOa)(code: `yixu`)
 - Sony-Total-Dark(SID): [Baidu Pan](https://pan.baidu.com/s/1mpbwVscbAfQJtkrrzBzJng?pwd=yixu)(code: `yixu`) and [One Drive](https://1drv.ms/u/s!AoPRJmiD24UphAie9l0DuMN20PB7?e=Zc5DcA)(code: `yixu`)
 - FiveK (follow [Retinexformer](https://github.com/caiyuanhao1998/Retinexformer)): [Baidu Disk](https://pan.baidu.com/s/1ajax7N9JmttTwY84-8URxA?pwd=cyh2) (code:`cyh2`), [Google Drive](https://drive.google.com/file/d/11HEUmchFXyepI4v3dhjnDnmhW_DgwfRR/view?usp=sharing)
+- UHD-4K, UHD-8K: [Baidu Pan](https://pan.baidu.com/s/1v5J86kPbtgOkQUUoQ8WeGA?pwd=yixu)
 
 Then, put them in the following folder:
 
@@ -316,9 +320,47 @@ Then, put them in the following folder:
 				├── 00001
 				├── 00002
 				...
+	├── UHD_4K
+		├── Test
+			├── test.zip.001
+			├── test.zip.002
+			...
+		├── Train
+			├── train.zip.001
+			├── train.zip.002
+			...
+	├── UHD_8K
+		├── Test
+			├── test.zip.001
+			├── test.zip.002
+			...
+		├── Train
+			├── train.zip.001
+			├── train.zip.002
+			...
 	├── VV
 ```
 </details>
+
+UHD-4K and UHD-8K are split zip volumes (`train.zip.001`, `test.zip.001`, ...). Extract them with the streaming script:
+
+```bash
+python data/extract_uhd.py --root ./datasets --max-memory-mb 8192
+```
+
+Images are written to `datasets/UHD_4K/{train,test}/{high,low}` and `datasets/UHD_8K/{train,test}/{high,low}`. Once a split is fully extracted, its zip volumes and the `Train` or `Test` folder that held them are deleted. After Test is extracted, the script also writes `val/` in each UHD folder: the same `high/` and `low/` files, resized to 1/8 of the original width and height, one image at a time. Existing files of the same size are skipped, so the command can be resumed. Extract one subset with:
+
+```bash
+python data/extract_uhd.py --root ./datasets --dataset 4k --split train --max-memory-mb 8192
+```
+
+LLFormer crops each training image into non-overlapping 720×1280 patches before the online 128×128 crop. The same grid is applied to a `high`/`low` pair and written where the training loader already looks for `high/` and `low/`:
+
+```bash
+python data/extract_uhd.py --root ./datasets --dataset 4k --crop-train --max-memory-mb 8192
+```
+
+`datasets/UHD_4K/train/{high,low}` becomes `datasets/UHD_4K/train_sub/{high,low}` (and the same for `UHD_8K`). Patch names are `{stem}_s001.png` through `{stem}_s009.png` in row-major order. After one image's patches are written and each file has the expected size, that original is deleted. Existing patches of the right size are skipped. Training loads `./datasets/UHD_4K/train_sub` and `./datasets/UHD_8K/train_sub`.
 
 ## 2. Testing 🌒
 
@@ -344,6 +386,9 @@ Download our weights from [[Baidu Pan](https://pan.baidu.com/s/1rvQcQPwsYbtLIYwB
     ├── LOL-Blur.pth
     ├── SICE.pth
     ├── SID.pth
+	├── uhd
+		├── 4k.pth
+        ├── 8k.pth
 ```
 
 </details>
@@ -460,7 +505,7 @@ python net_test.py
 
 ```bash
 # You can choose --start_warmup True/False for setting the warmup in training stage.
-# You can choose these dataset for training: lol_v1, lolv2_real, lolv2_syn, lol_blur, SID, SICE_mix, SICE_grad, fivek.
+# You can choose these dataset for training: lol_v1, lolv2_real, lolv2_syn, lol_blur, SID, SICE_mix, SICE_grad, fivek, uhd_4k, uhd_8k.
 # Below is the example.
 python train.py --dataset lol_v1
 ```

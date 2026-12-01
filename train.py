@@ -132,6 +132,14 @@ def load_datasets():
     elif opt.dataset == 'fivek':
         train_set = get_fivek_training_set(opt.data_train_fivek,size=opt.cropSize)
         test_set = get_fivek_eval_set(opt.data_val_fivek)
+
+    elif opt.dataset == 'uhd_4k':
+        train_set = get_uhd_training_set(opt.data_train_uhd_4k, size=opt.cropSize)
+        test_set = get_uhd_eval_set(opt.data_val_uhd_4k)
+
+    elif opt.dataset == 'uhd_8k':
+        train_set = get_uhd_training_set(opt.data_train_uhd_8k, size=opt.cropSize)
+        test_set = get_uhd_eval_set(opt.data_val_uhd_8k)
     else:
         raise Exception("should choose a dataset")
     
@@ -254,6 +262,16 @@ if __name__ == '__main__':
             if opt.dataset == 'fivek':
                 output_folder = 'fivek/'
                 label_dir = opt.data_valgt_fivek
+                norm_size = False
+
+            if opt.dataset == 'uhd_4k':
+                output_folder = 'UHD_4K/'
+                label_dir = opt.data_valgt_uhd_4k
+                norm_size = False
+
+            if opt.dataset == 'uhd_8k':
+                output_folder = 'UHD_8K/'
+                label_dir = opt.data_valgt_uhd_8k
                 norm_size = False
 
             im_dir = opt.val_folder + output_folder + '*.png'

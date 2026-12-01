@@ -11,11 +11,11 @@ def _str2bool(v):
 def option():
     # Training settings
     parser = argparse.ArgumentParser(description='CIDNet')
-    parser.add_argument('--batchSize', type=int, default=8, help='training batch size')
-    parser.add_argument('--cropSize', type=int, default=256, help='image crop size (patch size)')
-    parser.add_argument('--nEpochs', type=int, default=1000, help='number of epochs to train for end')
+    parser.add_argument('--batchSize', type=int, default=16, help='training batch size')
+    parser.add_argument('--cropSize', type=int, default=128, help='image crop size (patch size)')
+    parser.add_argument('--nEpochs', type=int, default=250, help='number of epochs to train for end')
     parser.add_argument('--start_epoch', type=int, default=0, help='number of epochs to start, >0 is retrained a pre-trained pth')
-    parser.add_argument('--snapshots', type=int, default=10, help='Snapshots for save checkpoints pth')
+    parser.add_argument('--snapshots', type=int, default=5, help='Snapshots for save checkpoints pth')
     parser.add_argument('--lr', type=float, default=1e-4, help='Learning Rate')
     parser.add_argument('--gpu_mode', type=_str2bool, default=True)
     parser.add_argument('--shuffle', type=_str2bool, default=True)
@@ -27,7 +27,7 @@ def option():
 
     # warmup training
     parser.add_argument('--warmup_epochs', type=int, default=3, help='warmup_epochs')
-    parser.add_argument('--start_warmup', type=_str2bool, default=True, help='turn False to train without warmup') 
+    parser.add_argument('--start_warmup', type=_str2bool, default=False, help='turn False to train without warmup') 
 
     # train datasets
     parser.add_argument('--data_train_lol_blur'     , type=str, default='./datasets/LOL_blur/train')
@@ -37,6 +37,8 @@ def option():
     parser.add_argument('--data_train_SID'          , type=str, default='./datasets/Sony_total_dark/train')
     parser.add_argument('--data_train_SICE'         , type=str, default='./datasets/SICE/Dataset/train')
     parser.add_argument('--data_train_fivek'        , type=str, default='./datasets/FiveK/train')
+    parser.add_argument('--data_train_uhd_4k'       , type=str, default='./datasets/UHD_4K/train_sub')
+    parser.add_argument('--data_train_uhd_8k'       , type=str, default='./datasets/UHD_8K/train_sub')
 
     # validation input
     parser.add_argument('--data_val_lol_blur'       , type=str, default='./datasets/LOL_blur/eval/low_blur')
@@ -47,6 +49,8 @@ def option():
     parser.add_argument('--data_val_SICE_mix'       , type=str, default='./datasets/SICE/Dataset/eval/test')
     parser.add_argument('--data_val_SICE_grad'      , type=str, default='./datasets/SICE/Dataset/eval/test')
     parser.add_argument('--data_test_fivek'         , type=str, default='./datasets/FiveK/test/input')
+    parser.add_argument('--data_val_uhd_4k'         , type=str, default='./datasets/UHD_4K/val/low')
+    parser.add_argument('--data_val_uhd_8k'         , type=str, default='./datasets/UHD_8K/val/low')
 
     # validation groundtruth
     parser.add_argument('--data_valgt_lol_blur'     , type=str, default='./datasets/LOL_blur/eval/high_sharp_scaled/')
@@ -57,15 +61,17 @@ def option():
     parser.add_argument('--data_valgt_SICE_mix'     , type=str, default='./datasets/SICE/Dataset/eval/target/')
     parser.add_argument('--data_valgt_SICE_grad'    , type=str, default='./datasets/SICE/Dataset/eval/target/')
     parser.add_argument('--data_valgt_fivek'        , type=str, default='./datasets/FiveK/test/target/')
+    parser.add_argument('--data_valgt_uhd_4k'       , type=str, default='./datasets/UHD_4K/val/high/')
+    parser.add_argument('--data_valgt_uhd_8k'       , type=str, default='./datasets/UHD_8K/val/high/')
 
     parser.add_argument('--val_folder', default='./results/', help='Location to save validation datasets')
 
     # loss weights
-    parser.add_argument('--HVI_weight', type=float, default=1.0)
+    parser.add_argument('--HVI_weight', type=float, default=0.0)
     parser.add_argument('--L1_weight', type=float, default=1.0)
-    parser.add_argument('--D_weight',  type=float, default=0.5)
+    parser.add_argument('--D_weight',  type=float, default=0.0)
     parser.add_argument('--E_weight',  type=float, default=50.0)
-    parser.add_argument('--P_weight',  type=float, default=1e-2)
+    parser.add_argument('--P_weight',  type=float, default=0.0)
     
     # use random gamma function (enhancement curve) to improve generalization
     parser.add_argument('--gamma', type=_str2bool, default=False)
@@ -86,7 +92,9 @@ def option():
              'SID',
              'SICE_mix',
              'SICE_grad',
-             'fivek'],
+             'fivek',
+             'uhd_4k',
+             'uhd_8k'],
     help='Select the dataset to train on (default: %(default)s)')
 
     return parser
